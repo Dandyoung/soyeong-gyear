@@ -244,6 +244,7 @@ skip.addEventListener('click',end);
 var go=document.getElementById('go'),way=document.getElementById('way'),raf=0;
 function glide(el){var to=Math.min(el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop,scr.scrollHeight-scr.clientHeight),from=scr.scrollTop,d=to-from,t0=0,dur=Math.max(650,Math.min(1300,450+Math.abs(d)*.22));
  cancelAnimationFrame(raf);if(rm||Math.abs(d)<2){scr.scrollTop=to;return}
+ if('scrollBehavior' in document.documentElement.style){scr.scrollTo({top:to,behavior:'smooth'});return}
  raf=requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scr.scrollTop=from+d*e;if(p<1)raf=requestAnimationFrame(f)})}
 ['touchstart','wheel','mousedown'].forEach(function(n){scr.addEventListener(n,function(){cancelAnimationFrame(raf)},{passive:true})});
 go.addEventListener('click',function(){glide(way)});
