@@ -241,7 +241,14 @@ function play(){clearTimeout(tm);scr.scrollTop=0;scr.classList.add('lock');intro
 intro.addEventListener('click',function(){var v=document.getElementById('iv');if(v&&v.paused&&!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
 document.addEventListener('visibilitychange',function(){var v=document.getElementById('iv');if(v&&document.hidden&&!v.paused&&!v.ended)v.pause()});
 skip.addEventListener('click',end);
-var go=document.getElementById('go'),way=document.getElementById('way');go.addEventListener('click',function(){scr.scrollTo({top:way.offsetTop,behavior:rm?'auto':'smooth'})});scr.addEventListener('scroll',function(){var lo=scr.scrollTop<scr.clientHeight*.7;go.classList.toggle('off',lo||scr.scrollTop+scr.clientHeight*.55>way.offsetTop)},{passive:true});
+var go=document.getElementById('go'),way=document.getElementById('way'),raf=0;
+function glide(el){var to=Math.min(el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop,scr.scrollHeight-scr.clientHeight),from=scr.scrollTop,d=to-from,t0=0,dur=Math.max(650,Math.min(1300,450+Math.abs(d)*.22));
+ cancelAnimationFrame(raf);if(rm||Math.abs(d)<2){scr.scrollTop=to;return}
+ raf=requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scr.scrollTop=from+d*e;if(p<1)raf=requestAnimationFrame(f)})}
+['touchstart','wheel','mousedown'].forEach(function(n){scr.addEventListener(n,function(){cancelAnimationFrame(raf)},{passive:true})});
+go.addEventListener('click',function(){glide(way)});
+[].forEach.call(document.querySelectorAll('a[href^="#"]'),function(x){x.addEventListener('click',function(e){var el=document.getElementById(x.getAttribute('href').slice(1));if(el){e.preventDefault();glide(el)}})});
+scr.addEventListener('scroll',function(){var lo=scr.scrollTop<scr.clientHeight*.7;go.classList.toggle('off',lo||scr.scrollTop+scr.clientHeight*.55>way.offsetTop)},{passive:true});
 
 
 var load=document.getElementById('load'),fl=document.getElementById('fl'),pc=document.getElementById('pc'),veil=document.getElementById('veil'),INTRO=false,srcs=['a/cover.webp','a/logo.webp'],VID='a/intro.mp4',vsrc=VID,n=0,vp=0,vd=false,done=false,t0=Date.now(),ac=window.AbortController?new AbortController():null;
