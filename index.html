@@ -176,13 +176,14 @@ details.tg .tb>.tl:first-child{margin-top:2px}
 .load>img{transform:scale(1.04);transform-origin:50% 100%;position:absolute;left:0;bottom:0;width:100%;aspect-ratio:9/16;object-fit:cover}
 .load .edge{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:9/16;background:linear-gradient(to bottom,#010F3C,rgba(1,15,60,0) 10%)}
 .load .veil{position:absolute;inset:0;background:#010F3C;opacity:.84;transition:opacity .35s}
-.load .lt{position:absolute;left:0;right:0;top:29%;text-align:center}
+.load{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lt{position:relative;width:100%;text-align:center;margin-top:-6vh}
 .load .lt img{display:block;width:64%;height:auto;margin:0 auto}
 .load .lt p{margin:6px 0 0;font-size:13px;letter-spacing:.42em;text-indent:.42em;color:rgba(255,255,255,.92)}
 .load .lt i{display:block;margin-top:9px;font-style:normal;font-size:11.5px;letter-spacing:.12em;color:rgba(255,255,255,.6)}
-.load .ln{position:absolute;left:30%;right:30%;top:58%;height:1px;background:rgba(255,255,255,.25)}
-.load .ln u{position:absolute;left:0;top:-.5px;height:2px;width:0;background:#fff;transition:width .35s ease-out}
-.load span{position:absolute;left:0;right:0;top:60.5%;text-align:center;font-size:11px;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.load>.ln{display:block;position:relative;width:40%;height:1px;margin:26px 0 0;padding:0;border:0;border-radius:0;background:rgba(255,255,255,.25)}
+.load>.ln u{position:absolute;left:0;top:-.5px;height:2px;width:0;background:#fff;transition:width .35s ease-out}
+.load span{position:relative;margin-top:12px;text-align:center;font-size:11px;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
 .ph *{animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-delay:var(--d,0s);animation-play-state:var(--ps,running)}
 .rough{inset:-18%!important;width:136%!important;height:136%!important;filter:url(#rough)}
 .inkw{position:absolute;inset:0;background:#F3F3F8;-webkit-mask-image:radial-gradient(circle at var(--x,50%) var(--y,62%),#000 calc(var(--r) - 6%),transparent var(--r));mask-image:radial-gradient(circle at var(--x,50%) var(--y,62%),#000 calc(var(--r) - 6%),transparent var(--r));animation-name:ink}
